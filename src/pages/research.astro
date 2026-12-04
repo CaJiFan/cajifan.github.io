@@ -17,141 +17,116 @@ const posts = (await getCollection("ongoing-projects")).sort((a, b) => b.data.pu
   <div class="py-2 text-lg leading-relaxed">
     <div>
       <p>
-        My research interests lie at the intersection of <b>Machine Learning</b>, <b>Robotics</b>, and the pursuit of 
-        <b>Physical Artificial Intelligence (AI)</b>. 
-        I am mostly interested in <b>Reinforcement Learning (RL)</b> and its applications to robot learning systems
-        that can reason, adapt, and act robustly in the real world.
+        I work at the intersection of <b>Reinforcement Learning (RL)</b> and <b>Robotics</b>.
+        My research asks how robots can <b>keep learning safely after deployment</b>:
+        adapting to a changing world without forgetting what they know, and acquiring new skills
+        on top of what they have already learned.
       </p>
     </div>
     <div style="margin-top: 0.4em;">
       <p>
-        My long-term goal is to contribute to the development of <b>generalist robots</b> capable of 
-          <b>robust, adaptive, and lifelong learning behavior</b> across diverse real-world tasks — 
-          bridging the gap between <i>learning in simulation</i> and <i>reasoning in the physical world</i>.
+        My long-term goal is <b>lifelong robot learning on real hardware</b>: robots that improve
+        from their own experience in <b>contact-rich manipulation</b>, with safety treated as part
+        of the learning process itself.
       </p>
     </div>
     <br>
 
-    <!-- <div class="divider my-4"></div> -->
-
-    <!-- Reinforcement Learning Section -->
-    <details class="group border border-base-300 rounded-2xl p-4 mb-3">
+    <!-- Safe RL Section (current focus, open by default) -->
+    <details class="group border border-base-300 rounded-2xl p-4 mb-3" open>
       <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-        Continual RL
+        Safe RL for Contact-Rich Manipulation
         <span class="transition-transform group-open:rotate-90">➤</span>
       </summary>
       <div class="mt-3 space-y-3">
         <p>
-          My current research direction focuses on improving <b>generalization</b>, <b>sample efficiency</b>, and 
-          <b>lifelong adaptability</b> in RL. 
-          I am particularly interested in developing algorithms that can learn continuously from experience,
-          adapt to new contexts and users, and leverage human feedback — without explicit task segmentation or manual reward design.
+          When a robot learns by trial and error, exploration happens on real hardware, where
+          excessive contact forces can stop or damage the system. I study how RL agents can respect
+          <b>force and safety limits</b> both <b>while they learn</b> and <b>once they are deployed</b>.
         </p>
         <p>
-          I aim to study methods that go beyond mitigating catastrophic forgetting,
-            focusing instead on <b>forward transfer</b> — enabling past knowledge to accelerate future learning — and the <b>loss of plasticity</b>. 
-            My long-term aim is to build <b>task-agnostic agents</b> that evolve continuously in dynamic environments
-            without the need for resetting or explicit supervision.
+          I am interested in <b>constrained RL</b>, <b>learned models of contact forces</b>, and how
+          safety learned by the policy complements <b>safety filters</b> such as control barrier
+          functions and reachability-based methods. Force and tactile sensing play a central role here,
+          since they let a robot perceive and regulate how hard it interacts with the world.
         </p>
       </div>
     </details>
 
-    <!-- Causal RL Section -->
+    <!-- Continual RL Section -->
     <details class="group border border-base-300 rounded-2xl p-4 mb-3">
       <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-        Causal Reasoning in RL
+        Continual and Lifelong RL
         <span class="transition-transform group-open:rotate-90">➤</span>
       </summary>
-      <div class="mt-3">
+      <div class="mt-3 space-y-3">
         <p>
-         I am very interested in exploring how <b>causal representation learning</b> can structure
-            the latent spaces of RL agents, improving <b>generalization</b>, <b>explainability</b>, and <b>data efficiency</b>. 
-            This involves learning disentangled, causally grounded state representations that allow for transfer across tasks and environments —
-            moving closer to generalist robotic intelligence.
+          The real world does not stay still: tools wear, surfaces and objects change, and new tasks
+          appear. I study how agents can <b>adapt to such changes</b> while retaining earlier skills,
+          going beyond <b>catastrophic forgetting</b> to the <b>loss of plasticity</b> (staying able
+          to learn at all) and <b>forward transfer</b> (using past knowledge to learn new skills faster).
+        </p>
+        <p>
+          I am particularly interested in <b>uncertainty-aware</b> approaches for deciding what an
+          agent should protect, what it should keep plastic, and when the world has changed enough
+          to require adaptation.
         </p>
       </div>
     </details>
 
-    <!-- Equivariance Section -->
-      <details class="group border border-base-300 rounded-2xl p-4 mb-3">
-      <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-        Equivariance and Symmetry in RL
-        <span class="transition-transform group-open:rotate-90">➤</span>
-      </summary>
-      <div class="mt-3">
-        <p>
-        I am also strongly attracted to <b>equivariant neural architectures</b> and how they
-            can encode the underlying symmetries of physical environments (e.g., SE(3) transformations in manipulation). 
-            Such inductive biases can dramatically improve generalization across viewpoints and configurations, 
-            and are especially promising when combined with continual or causal RL frameworks.
-        </p>
-      </div>
-    </details>
-
-
-     <!-- PbRL / IRL Section -->
+    <!-- On-Robot Learning Section -->
     <details class="group border border-base-300 rounded-2xl p-4 mb-3">
       <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-        Human-in-the-loop RL
+        On-Robot and Autonomous Learning
         <span class="transition-transform group-open:rotate-90">➤</span>
       </summary>
       <div class="mt-3">
         <p>
-          I am increasingly interested in <b>Preference-based RL (PbRL)</b> and <b>Inverse RL (IRL)</b> paradigms, 
-          where robots learn reward functions from human corrections, demonstrations, or natural language feedback.
-          This <b>human-in-the-loop</b> perspective is crucial for developing adaptive, personalized, and trustworthy robot behaviors.
+          Simulation and pretraining take robots a long way, but the last mile happens on the robot.
+          I am interested in learning directly on hardware under limits on <b>data, memory, compute,
+          and human supervision</b>: sample-efficient off-policy RL, <b>streaming RL</b> that learns
+          from each sample as it arrives, and <b>reset-free</b> learning, where a robot can practise
+          without a human resetting the scene.
         </p>
       </div>
     </details>
 
-    <!-- Robot Learning Section -->
+    <!-- Priors Section -->
     <details class="group border border-base-300 rounded-2xl p-4 mb-3">
       <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-        Involving Language and Touch in Robot Learning
+        Learning with Structured and Semantic Priors
         <span class="transition-transform group-open:rotate-90">➤</span>
       </summary>
-      <div class="mt-3">
+      <div class="mt-3 space-y-3">
         <p>
-          I am interested in how RL agents can benefit from <b>rich multimodal perception</b>, integrating 
-          <b>language</b>, vision, proprioceptive and <b>tactile</b> feedback to improve learning and interaction. 
-          Language provides a high-level, interpretable signal that can guide exploration and shape task understanding, 
-          while tactile sensing allows agents to perceive and respond to forces, contact, and compliance in real-world environments.
+          Robots rarely need to learn from scratch. I work on <b>residual RL</b> on top of
+          <b>structured priors</b>, such as analytic controllers and the physical and geometric
+          structure of variable impedance control, and <b>semantic priors</b> from language models.
         </p>
         <p>
-          <!-- By combining these modalities, my goal is to enhance <b>generalization, safety, and adaptability</b> in robotic learning, 
-          complementing approaches in <b>continual RL, causal RL, and human-in-the-loop RL</b>.  -->
-          This multimodal perspective enables agents to acquire skills more robustly, reason about complex interactions, 
-          and align with human intentions in dynamic, unstructured environments.
+          Looking ahead, I am interested in RL as a way to <b>adapt and improve pretrained policies</b>,
+          including diffusion- and flow-based policies and vision-language-action models, safely and
+          without eroding what they already know.
         </p>
       </div>
     </details>
 
+    <p class="text-base opacity-80 mt-4">
+      I also follow work on intrinsic motivation and curiosity, world models, and geometric and
+      equivariant structure in RL.
+    </p>
 
-    <!-- Long-term Vision Section -->
-    <!-- <details class="group border border-base-300 rounded-2xl p-4 mb-3">
-      <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-        Long-Term Vision
-        <span class="transition-transform group-open:rotate-90">➤</span>
-      </summary>
-      <div class="mt-3">
-        <p>
-          My long-term goal is to contribute to the development of <b>generalist robots</b> capable of 
-          <b>robust, adaptive, and lifelong learning behavior</b> across diverse real-world tasks — 
-          bridging the gap between <i>learning in simulation</i> and <i>reasoning in the physical world</i>.
-        </p>
-      </div>  
-    </details> -->
   </div>
 </div>
-  
+
 
 <div>
     <div class="text-3xl w-full font-bold mb-2">Ongoing projects</div>
-  
+
   </div>
 
     <div class="divider my-0"></div>
-    
+
 
     {
         posts.map((post) => (
