@@ -4,7 +4,7 @@ description: "We introduce a new method for surface electromyography (EMG) signa
 pubDate: "2023-11-09"
 heroImage: "/myo_transformer.webp"
 authors: "Bolívar Nuñez, Edwin Valarezo-Añazco, Sara Guerrero, Mauricio Valarezo-Añazco, Daniela Espín, Carlos Jiménez Farfán"
-venue: "Prosthesis 2023, 5(4), 1135-1151"
+venue: "Prosthesis 2023"
 url: "https://www.mdpi.com/2673-1592/5/4/88"
 tags: ["Myo Signals", "Transformers", "Robotic Hand"]
 ---
