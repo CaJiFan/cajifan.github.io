@@ -1,10 +1,10 @@
 ---
 title: "BenchSeg: A Densely Annotated Dataset and Benchmark for Multi-View Food Video Segmentation"
 description: "Food image segmentation is a critical task for dietary analysis, enabling accurate estimation of food volume and nutrients."
-pubDate: "2025-01-13"
+pubDate: "2026-12-01"
 heroImage: "/nerfood.webp"
 authors: "Ahmad AlMughrab, Guillermo Rivo, Farid Al-Areqi, Carlos Jiménez-Farfán, Umair Haroon, Hyunjun Jung, Benjamin Busam, Ricardo Marques, Petia Radeva"
-venue: "Submitted to Expert Systems with Applications"
+venue: "Expert Systems with Applications 2027, 338, 135234"
 url: "https://doi.org/10.1016/j.eswa.2026.135234"
 arxiv: "https://arxiv.org/abs/2601.07581"
 project: "https://amughrabi.github.io/benchseg/"
