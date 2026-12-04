@@ -1,11 +1,11 @@
 ---
-title: "BenchSeg: A Large-Scale Dataset and Benchmark for Multi-View Food Video Segmentation"
+title: "BenchSeg: A Densely Annotated Dataset and Benchmark for Multi-View Food Video Segmentation"
 description: "Food image segmentation is a critical task for dietary analysis, enabling accurate estimation of food volume and nutrients."
 pubDate: "2025-01-13"
 heroImage: "/nerfood.webp"
-authors: "Ahmad AlMughrab, Guillermo Rivo, Carlos Jiménez-Farfán, Umair Haroon, Farid Al-Areqi, Hyunjun Jung, Benjamin Busam, Ricardo Marques, Petia Radeva"
+authors: "Ahmad AlMughrab, Guillermo Rivo, Farid Al-Areqi, Carlos Jiménez-Farfán, Umair Haroon, Hyunjun Jung, Benjamin Busam, Ricardo Marques, Petia Radeva"
 venue: "Submitted to Expert Systems with Applications"
-url: "https://arxiv.org/abs/2601.07581"
+url: "https://doi.org/10.1016/j.eswa.2026.135234"
 arxiv: "https://arxiv.org/abs/2601.07581"
 project: "https://amughrabi.github.io/benchseg/"
 tags: ["food video segmentation", "dietary assessment", "benchmark dataset", "video-based segmentation", "memory-augmented models", "cross-dataset generalization"]
