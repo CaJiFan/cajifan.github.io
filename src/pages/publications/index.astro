@@ -1,166 +1,44 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PubItem from "../../components/PubItem.astro";
 import { getCollection } from "astro:content";
+import { LINKS } from "../../config";
 
-// Fetch all publications
-const posts = await getCollection("publications");
-
-// Sort by date (newest first)
-posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-// Get all unique tags for a potential dropdown filter later, or just for metadata
-const allTags = [...new Set(posts.map((post) => post.data.tags).flat())];
+const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<BaseLayout title="Publications" sideBarActiveItemID="publications">
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold mb-4">Publications</div>
-    <p class="mb-4">
-      For the complete list of publications see
-      <a href="https://scholar.google.com/citations?user=3fiO9yAAAAAJ&hl=en" target="_blank" class="text-blue-600 hover:underline">
-        my scholar profile
-      </a>.
-    </p>
+<BaseLayout title="Publications" activeNav="publications">
+  <h1 class="text-3xl font-bold tracking-tight">Publications</h1>
+  <p class="mt-2">
+    Also on <a href={LINKS.scholar} target="_blank" class="link">Google Scholar</a>. My name is in bold.
+  </p>
 
-    <div class="form-control w-full max-w-xs sm:max-w-md mb-8">
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Filter by title, author, year, or keyword..."
-        class="input input-bordered w-full"
-      />
-    </div>
-  </div>
+  <input
+    id="pub-search"
+    type="search"
+    placeholder="Filter by title, author, venue, year or keyword…"
+    class="mt-6 w-full max-w-md rounded-lg border border-navy-100 bg-white px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-navy-400 focus:ring-2 focus:ring-navy-100 dark:border-navy-800 dark:bg-navy-900 dark:focus:ring-navy-800"
+  />
 
-  <ul id="pubs-list" class="flex flex-col gap-8">
-    {
-      posts.map((post) => (
-        <li class="pub-item flex flex-col sm:flex-row gap-6 border-b border-gray-200 pb-8 last:border-b-0" 
-            data-title={post.data.title.toLowerCase()} 
-            data-authors={post.data.authors?.toLowerCase() || ""} 
-            data-year={post.data.pubDate.getFullYear().toString()}
-            data-tags={post.data.tags?.join(" ").toLowerCase() || ""}
-        >
-            
-          {/* THUMBNAIL (Left Side) */}
-          {post.data.heroImage && (
-            <a href={post.data.url || post.data.pdf || "#"} target="_blank" class="shrink-0 group">
-              <img
-                src={post.data.heroImage}
-                alt={post.data.title}
-                class="rounded border border-gray-200 object-cover w-full sm:w-48 h-auto shadow-sm group-hover:shadow-md transition-shadow"
-              />
-            </a>
-          )}
-
-          {/* CONTENT (Right Side) */}
-          <div class="flex flex-col gap-1">
-            {/* Title */}
-            <h3 class="font-bold text-lg leading-tight text-gray-900">
-              <a href={post.data.url || "#"} target="_blank" class="hover:text-blue-600 transition-colors">
-                {post.data.title}
-              </a>
-            </h3>
-
-            {/* Authors */}
-            {post.data.authors && (
-              <div class="text-gray-700 text-sm">
-                {post.data.authors}
-              </div>
-            )}
-
-            {/* Venue / Conference */}
-            {post.data.venue && (
-               <div class="text-gray-600 italic text-sm">
-                 {post.data.venue}
-               </div>
-            )}
-            
-            {/* Links Row */}
-            <div class="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-sm font-medium">
-              
-              {/* PDF / Paper Link */}
-              {post.data.url && (
-                <a href={post.data.url} target="_blank" class="text-blue-600 hover:underline">
-                  [Paper]
-                </a>
-              )}
-
-              {/* ArXiv */}
-              {post.data.arxiv && (
-                <a href={post.data.arxiv} target="_blank" class="text-blue-600 hover:underline">
-                  [arXiv]
-                </a>
-              )}
-
-              {/* Code */}
-              {post.data.code && (
-                 <a href={post.data.code} target="_blank" class="text-blue-600 hover:underline">
-                  [Code]
-                 </a>
-              )}
-
-              {/* Video */}
-              {post.data.video && (
-                 <a href={post.data.video} target="_blank" class="text-blue-600 hover:underline">
-                  [Video]
-                 </a>
-              )}
-              
-               {/* Project Page */}
-              {post.data.project && (
-                 <a href={post.data.project} target="_blank" class="text-blue-600 hover:underline">
-                  [Project Page]
-                 </a>
-              )}
-
-            </div>
-          </div>
-        </li>
-      ))
-    }
+  <ul id="pub-list" class="mt-10 space-y-8">
+    {pubs.map((pub) => <PubItem pub={pub} />)}
   </ul>
-
-  {/* No Results Message (Hidden by default) */}
-  <div id="no-results" class="hidden text-center py-10 text-gray-500">
-    No publications found matching your criteria.
-  </div>
-
+  <p id="no-results" class="hidden py-10 text-center text-slate-500">No publications match that filter.</p>
 </BaseLayout>
 
 <script>
-  // CLIENT-SIDE FILTERING LOGIC
-  const searchInput = document.getElementById('search-input');
-  const pubItems = document.querySelectorAll('.pub-item');
-  const noResults = document.getElementById('no-results');
+  const input = document.getElementById("pub-search") as HTMLInputElement;
+  const items = document.querySelectorAll<HTMLElement>("#pub-list .pub-item");
+  const empty = document.getElementById("no-results")!;
 
-  searchInput.addEventListener('input', (e) => {
-    const term = e.target.value.toLowerCase();
-    let hasResults = false;
-
-    pubItems.forEach((item) => {
-      // Get data attributes we set on the <li>
-      const title = item.getAttribute('data-title');
-      const authors = item.getAttribute('data-authors');
-      const year = item.getAttribute('data-year');
-      const tags = item.getAttribute('data-tags');
-
-      // Check if search term exists in any of these fields
-      if (title.includes(term) || authors.includes(term) || year.includes(term) || tags.includes(term)) {
-        item.classList.remove('hidden');
-        item.classList.add('flex'); // Ensure it displays as flex
-        hasResults = true;
-      } else {
-        item.classList.add('hidden');
-        item.classList.remove('flex');
-      }
+  input.addEventListener("input", () => {
+    const term = input.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((item) => {
+      const match = (item.dataset.search ?? "").includes(term);
+      item.classList.toggle("hidden", !match);
+      if (match) shown++;
     });
-
-    // Toggle "No Results" message
-    if (hasResults) {
-      noResults.classList.add('hidden');
-    } else {
-      noResults.classList.remove('hidden');
-    }
+    empty.classList.toggle("hidden", shown > 0);
   });
 </script>

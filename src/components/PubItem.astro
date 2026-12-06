@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { AUTHOR_NAME_PATTERN } from "../config";
+
+interface Props {
+  pub: CollectionEntry<"publications">;
+}
+
+const { pub } = Astro.props;
+const d = pub.data;
+const mainLink = d.url || d.arxiv || d.project;
+const authors = (d.authors ?? "").split(/,\s*/).filter(Boolean);
+
+const links = [
+  { label: "Paper", href: d.url },
+  { label: "arXiv", href: d.arxiv },
+  { label: "Project", href: d.project },
+  { label: "Code", href: d.code },
+  { label: "Video", href: d.video },
+].filter((l) => l.href);
+---
+
+<li
+  class="pub-item flex flex-col gap-4 sm:flex-row sm:gap-6"
+  data-search={[d.title, d.authors, d.venue, d.pubDate.getFullYear(), ...(d.tags ?? [])].join(" ").toLowerCase()}
+>
+  <a href={mainLink} target="_blank" class="group block shrink-0 sm:w-44" tabindex="-1" aria-hidden="true">
+    {
+      d.heroImage ? (
+        <img
+          src={d.heroImage}
+          alt=""
+          loading="lazy"
+          class="aspect-[4/3] w-full rounded-lg border border-navy-100 bg-white object-cover shadow-sm transition-shadow group-hover:shadow-md dark:border-navy-800"
+        />
+      ) : (
+        <div class="aspect-[4/3] w-full rounded-lg bg-gradient-to-br from-navy-100 to-navy-300 dark:from-navy-900 dark:to-navy-700" />
+      )
+    }
+  </a>
+
+  <div class="min-w-0 space-y-1">
+    <h3 class="text-base font-semibold leading-snug">
+      <a href={mainLink} target="_blank" class="hover:text-navy-600 dark:hover:text-navy-300">{d.title}</a>
+    </h3>
+
+    {
+      authors.length > 0 && (
+        <p class="text-sm">
+          {authors.map((name, i) => (
+            <>
+              {AUTHOR_NAME_PATTERN.test(name) ? (
+                <strong class="font-semibold text-navy-900 dark:text-navy-50">{name}</strong>
+              ) : (
+                name
+              )}
+              {i < authors.length - 1 && ", "}
+            </>
+          ))}
+        </p>
+      )
+    }
+
+    <p class="text-sm">
+      {d.venue && <em class="text-slate-600 dark:text-slate-400">{d.venue}</em>}
+      {
+        d.badge && (
+          <span class="ml-2 rounded bg-navy-50 px-1.5 py-0.5 text-xs font-medium text-navy-700 dark:bg-navy-900 dark:text-navy-200">
+            {d.badge}
+          </span>
+        )
+      }
+    </p>
+
+    {
+      links.length > 0 && (
+        <p class="pt-1 text-sm">
+          {links.map((l, i) => (
+            <>
+              <a href={l.href} target="_blank" class="link">
+                {l.label}
+              </a>
+              {i < links.length - 1 && <span class="mx-1.5 text-slate-400">·</span>}
+            </>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</li>

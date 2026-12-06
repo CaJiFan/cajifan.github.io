@@ -1,64 +1,110 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import PubItem from "../components/PubItem.astro";
 import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug";
-import PostLayout from "@layouts/PostLayout.astro";
 
-// const posts = (await getCollection("ongoing-projects")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Newest first. Items after the first NEWS_VISIBLE go behind a "Show older news" toggle.
+const NEWS_VISIBLE = 5;
+const news = [
+  { date: "Sep 2026", html: `Started my PhD at TU Darmstadt & hessian.AI within the RAI Cluster of Excellence!` },
+  { date: "Jul 2026", html: `Finished my Master’s in Artificial Intelligence at UPC / UB / URV and concluded my research stays at IRI in Barcelona.` },
+  { date: "Jan 2026", html: `New preprint: <a class="link" href="https://arxiv.org/abs/2601.07581" target="_blank">BenchSeg: A Large-Scale Dataset and Benchmark for Multi-View Food Video Segmentation</a> is on arXiv.` },
+  { date: "Sep 2025", html: `Started the JAE Intro ICU 2025 scholarship, advised by Dr. Júlia Borràs at IRI!` },
+  { date: "Jul 2025", html: `Started my research internship at <a class="link" href="http://unith.ai" target="_blank">Unith.ai</a>!` },
+  { date: "Jul 2025", html: `Obtained the <a class="link" href="https://sede.csic.gob.es/tramites/programa-jae/convocatoria-jae-intro-icu-2025" target="_blank">JAE Intro ICU scholarship</a> by CSIC!` },
+  { date: "Mar 2025", html: `Awarded a fellowship to work in the AIBA research group advised by Prof. Petia Radeva at UB!` },
+  { date: "Sep 2024", html: `Obtained the INIREC Scholarship to work at IRI advised by Dr. Jordi Sanchez-Riera.` },
+  { date: "Sep 2024", html: `Started my Master’s in Artificial Intelligence at UPC!` },
+];
 ---
 
-<BaseLayout title="Home" sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
-    <div class="text-3xl py-3 font-bold">Bio</div>
-    
-    <div class="py-2">
-      <div class="text-lg space-y-3">
-        <p>
-          I am a first-year PhD Researcher at TU Darmstadt and <a href="https://hessian.ai/" target="_blank" class="text-linkblue hover:underline">hessian.AI</a>, funded through the <a href="https://www.hessian.ai/projects/reasonable-ai-rai/" target="_blank" class="text-linkblue hover:underline">Reasonable Artificial Intelligence (RAI) Cluster of Excellence (Active AI group)</a>. I am conducting my research at the <a href="https://pearl-lab.com/" target="_blank" class="text-linkblue hover:underline">PEARL Lab</a> advised by Prof. Georgia Chalvatzaki and Prof. Martin Mundt.
-        </p>
+<BaseLayout activeNav="home">
+  <!-- Bio -->
+  <section class="flex flex-col-reverse items-center gap-8 sm:flex-row sm:items-start">
+    <div class="flex-1 space-y-4">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Carlos Jiménez Farfán</h1>
+        <p class="mt-1 text-navy-600 dark:text-navy-300">PhD Researcher · TU Darmstadt & hessian.AI</p>
+      </div>
 
+      <div class="space-y-3 leading-relaxed">
         <p>
-          My research investigates continual robot reinforcement learning, with a focus on sample efficiency, physical/geometric priors, and representation shaping for robust and adaptive manipulation skills.
+          I am a first-year PhD researcher at TU Darmstadt and <a href="https://hessian.ai/" target="_blank" class="link">hessian.AI</a>,
+          funded through the <a href="https://www.hessian.ai/projects/reasonable-ai-rai/" target="_blank" class="link">Reasonable Artificial Intelligence (RAI) Cluster of Excellence</a>
+          (Active AI group). I work at the <a href="https://pearl-lab.com/" target="_blank" class="link">PEARL Lab</a>, advised by
+          Prof. Georgia Chalvatzaki and Prof. Martin Mundt.
         </p>
-
         <p>
-          Previously, I completed my Master’s in Artificial Intelligence through a joint program across 
-          <a href="https://www.upc.edu/en/" target="_blank" class="text-linkblue hover:underline">Universitat Politècnica de Catalunya (UPC)</a>,
-          <a href="https://web.ub.edu/en/" target="_blank" class="text-linkblue hover:underline">Universitat de Barcelona (UB)</a>, and
-          <a href="https://www.urv.cat/en/" target="_blank" class="text-linkblue hover:underline">Universitat Rovira i Virgili (URV)</a> in Spain 🇪🇸, conducting research at the 
-          <a href="https://www.iri.upc.edu/" target="_blank" class="text-linkblue hover:underline">Institut de Robòtica i Informàtica Industrial (IRI, CSIC-UPC)</a> and <a href="https://eurecat.org/en/" target="_blank" class="text-linkblue hover:underline">Eurecat</a>.
+          My research investigates <strong class="font-semibold text-navy-800 dark:text-navy-100">continual robot reinforcement learning</strong>, with a focus on
+          sample efficiency, physical/geometric priors, and representation shaping for robust and adaptive manipulation skills.
         </p>
-
         <p>
-          I obtained my B.Sc. degree in Computer Science from <a href="https://www.espol.edu.ec/en" target="_blank" class="text-linkblue hover:underline">Escuela Superior Politécnica del Litoral (ESPOL)</a> in Ecuador 🇪🇨.
-        </p>
-        
-        <p class="pt-2">
-          See my <a href="/Academic_CV_Jimenez_Farfan.pdf" target="_blank" class="text-linkblue hover:underline">CV</a> for more details.
+          Previously, I completed my Master’s in Artificial Intelligence through a joint program across
+          <a href="https://www.upc.edu/en/" target="_blank" class="link">UPC</a>,
+          <a href="https://web.ub.edu/en/" target="_blank" class="link">UB</a>, and
+          <a href="https://www.urv.cat/en/" target="_blank" class="link">URV</a> in Spain 🇪🇸, conducting research at
+          <a href="https://www.iri.upc.edu/" target="_blank" class="link">IRI (CSIC-UPC)</a> and
+          <a href="https://eurecat.org/en/" target="_blank" class="link">Eurecat</a>. I obtained my B.Sc. in Computer Science from
+          <a href="https://www.espol.edu.ec/en" target="_blank" class="link">ESPOL</a> in Ecuador 🇪🇨.
         </p>
       </div>
+
+      <SocialLinks />
     </div>
 
-    <!-- <div class="divider my-0"></div> -->
+    <img
+      src="/profile_2.webp"
+      alt="Carlos Jiménez Farfán"
+      width="200"
+      height="200"
+      class="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-navy-100 sm:h-48 sm:w-48 dark:ring-navy-800"
+    />
+  </section>
 
-    <div class="text-3xl py-3 font-bold mt-8">News</div>
-    
-    <div class="py-2">
-      <div class="text-lg">
-        <ul class="list-disc pl-6 space-y-2">
-          <li> (Sep 2026) Officially started my PhD position at TU Darmstadt & hessian.AI within the RAI Cluster of Excellence!</li>
-          <li> (Jul 2026) Successfully finished my Master’s in Artificial Intelligence at UPC / UB / URV and concluded my research stays at IRI in Barcelona.</li>
-          <li> (Jan 2026) New preprint out! Our paper <a href="https://arxiv.org/abs/2601.07581" target="_blank" class="text-linkblue hover:underline">BenchSeg: A Large-Scale Dataset and Benchmark for Multi-View Food Video Segmentation</a> is now available on arXiv.</li>
-          <li> (Sep 2025) Started the JAE Intro ICU 2025 scholarship, advised by Dr. Júlia Borràs at IRI!</li>
-          <li> (Jul 2025) Started my research internship at <a href="http://unith.ai" target="_blank" class="text-linkblue hover:underline">Unith.ai</a>!</li>
-          <li> (Jul 2025) I obtained the <a href="https://sede.csic.gob.es/tramites/programa-jae/convocatoria-jae-intro-icu-2025" target="_blank" class="text-linkblue hover:underline">JAE Intro ICU scholarship</a> by CSIC!</li>
-          <li> (Mar 2025) I was awarded a fellowship to work in the AIBA research group advised by Prof. Petia Radeva at UB!</li>
-          <li> (Sep 2024) Obtained the INIREC Scholarship to work at IRI advised by Dr. Jordi Sanchez-Riera.</li>
-          <li> (Sep 2024) Started my Master in Artificial Intelligence at UPC!</li>
-        </ul>
-      </div>
-    </div>
+  <!-- News -->
+  <section class="mt-14">
+    <h2 class="section-title">News</h2>
+    <ul class="space-y-2">
+      {
+        news.slice(0, NEWS_VISIBLE).map((n) => (
+          <li class="flex gap-4">
+            <span class="w-20 shrink-0 text-sm font-medium tabular-nums text-navy-600 dark:text-navy-300">{n.date}</span>
+            <span set:html={n.html} />
+          </li>
+        ))
+      }
+    </ul>
+    {
+      news.length > NEWS_VISIBLE && (
+        <details class="group mt-2">
+          <summary class="link cursor-pointer list-none text-sm">
+            <span class="group-open:hidden">Show older news ↓</span>
+            <span class="hidden group-open:inline">Hide older news ↑</span>
+          </summary>
+          <ul class="mt-2 space-y-2">
+            {news.slice(NEWS_VISIBLE).map((n) => (
+              <li class="flex gap-4">
+                <span class="w-20 shrink-0 text-sm font-medium tabular-nums text-navy-600 dark:text-navy-300">{n.date}</span>
+                <span set:html={n.html} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </section>
 
-  </div>
+  <!-- Publications -->
+  <section class="mt-14">
+    <h2 class="section-title">Publications</h2>
+    <ul class="space-y-8">
+      {pubs.map((pub) => <PubItem pub={pub} />)}
+    </ul>
+    <p class="mt-8 text-sm">
+      See also <a href="https://scholar.google.com/citations?user=3fiO9yAAAAAJ&hl=en" target="_blank" class="link">Google Scholar</a>.
+    </p>
+  </section>
 </BaseLayout>

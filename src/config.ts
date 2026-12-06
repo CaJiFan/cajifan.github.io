@@ -1,7 +1,15 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+// Global site data.
+export const SITE_TITLE = 'Carlos Jiménez Farfán';
+export const SITE_DESCRIPTION = 'PhD researcher at TU Darmstadt & hessian.AI working on continual robot reinforcement learning.';
 
-export const SITE_TITLE = 'Astrofy | Personal Portfolio Website Template';
-export const SITE_DESCRIPTION = 'Astrofy is a free and open-source template for your Personal Portfolio Website built with Astro and TailwindCSS. Create in minutes a website with Blog, CV, Project Section, Store and RSS Feed.';
-export const GENERATE_SLUG_FROM_TITLE = true
-export const TRANSITION_API = true
+// Bolded in every author list.
+export const AUTHOR_NAME_PATTERN = /Carlos Jim[eé]nez[- ]Farf[aá]n/;
+
+export const LINKS = {
+  email: 'mailto:carlos.jimenez_farfan@tu-darmstadt.de',
+  cv: '/Academic_CV_Jimenez_Farfan.pdf',
+  scholar: 'https://scholar.google.com/citations?user=3fiO9yAAAAAJ&hl=en',
+  github: 'https://github.com/cajifan',
+  x: 'https://twitter.com/cajifan',
+  linkedin: 'https://www.linkedin.com/in/cajifan',
+};

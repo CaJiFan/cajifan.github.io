@@ -1,17 +1,61 @@
-<div
-  class="sticky lg:hidden top-0 z-30 flex h-16 w-full justify-center bg-opacity-90 backdrop-blur transition-all duration-100 bg-base-100 text-base-content shadow-sm"
->
-  <div class="navbar">
-    <div class="navbar-start">
-      <label for="my-drawer" class="btn btn-square btn-ghost">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"
-          ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+---
+import { LINKS, SITE_TITLE } from "../config";
+
+const { active } = Astro.props;
+const items = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "publications", label: "Publications", href: "/publications" },
+  { id: "cv", label: "CV", href: LINKS.cv, external: true },
+  { id: "contact", label: "Contact", href: "/contact" },
+];
+---
+
+<header class="sticky top-0 z-30 border-b border-navy-100/70 bg-white/85 backdrop-blur dark:border-navy-900 dark:bg-navy-950/85">
+  <div class="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-5 sm:px-8">
+    <a href="/" class="hidden truncate font-semibold sm:block tracking-tight text-navy-900 dark:text-navy-50">{SITE_TITLE}</a>
+
+    <nav class="ml-auto flex items-center gap-1 text-sm sm:gap-2">
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            target={item.external ? "_blank" : undefined}
+            class:list={[
+              "rounded-md px-2 py-1 transition-colors sm:px-3",
+              active === item.id
+                ? "bg-navy-50 font-medium text-navy-800 dark:bg-navy-900 dark:text-navy-100"
+                : "text-slate-600 hover:text-navy-700 dark:text-slate-400 dark:hover:text-navy-200",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+
+      <button
+        id="theme-toggle"
+        type="button"
+        class="ml-1 rounded-md p-2 text-slate-600 transition-colors hover:bg-navy-50 hover:text-navy-700 dark:text-slate-400 dark:hover:bg-navy-900 dark:hover:text-navy-200"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <!-- moon: shown in light mode -->
+        <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-      </label>
-    </div>
-    <div class="navbar-center">
-      <a class="btn btn-ghost normal-case text-xl" href="/">Carlos Jiménez Farfán</a>
-    </div>
-    <div class="navbar-end"></div>
+        <!-- sun: shown in dark mode -->
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+    </nav>
   </div>
-</div>
+</header>
+
+<script>
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  });
+</script>

@@ -1,0 +1,25 @@
+---
+import { LINKS } from "../config";
+
+const items = [
+  { label: "Email", href: LINKS.email },
+  { label: "CV", href: LINKS.cv },
+  { label: "Google Scholar", href: LINKS.scholar },
+  { label: "GitHub", href: LINKS.github },
+  { label: "X", href: LINKS.x },
+  { label: "LinkedIn", href: LINKS.linkedin },
+];
+---
+
+<p class="flex flex-wrap items-center gap-y-1 text-sm">
+  {
+    items.map((item, i) => (
+      <>
+        <a href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} class="link font-medium">
+          {item.label}
+        </a>
+        {i < items.length - 1 && <span class="mx-2 text-slate-300 dark:text-navy-700">/</span>}
+      </>
+    ))
+  }
+</p>
