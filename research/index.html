@@ -9,46 +9,47 @@ I work at the intersection of <b>Reinforcement Learning (RL)</b> and <b>Robotics
 My long-term goal is <b>lifelong robot learning on real hardware</b>: robots that improve
         from their own experience in <b>contact-rich manipulation</b>, with safety treated as part
         of the learning process itself.
-</p> </div> <br> <!-- Safe RL Section (current focus, open by default) --> <details class="group border border-base-300 rounded-2xl p-4 mb-3" open> <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-Safe RL for Contact-Rich Manipulation
+</p> </div> <br> <!-- Safe RL Section (open by default) --> <details class="group border border-base-300 rounded-2xl p-4 mb-3" open> <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
+Safe RL
 <span class="transition-transform group-open:rotate-90">➤</span> </summary> <div class="mt-3 space-y-3"> <p>
-When a robot learns by trial and error, exploration happens on real hardware, where
-          excessive contact forces can stop or damage the system. I study how RL agents can respect
-<b>force and safety limits</b> both <b>while they learn</b> and <b>once they are deployed</b>.
+Learning by trial and error means making mistakes, and on a physical robot mistakes can
+          damage the robot or its surroundings. I am interested in RL agents that respect
+<b>safety limits</b> both <b>while they learn</b> and <b>after they are deployed</b>.
 </p> <p>
-I am interested in <b>constrained RL</b>, <b>learned models of contact forces</b>, and how
-          safety learned by the policy complements <b>safety filters</b> such as control barrier
-          functions and reachability-based methods. Force and tactile sensing play a central role here,
-          since they let a robot perceive and regulate how hard it interacts with the world.
+This includes <b>safe exploration</b>, <b>constrained RL</b>, and the interplay between
+          policies that learn to be safe and <b>safety filters</b> that guard them at run time.
 </p> </div> </details> <!-- Continual RL Section --> <details class="group border border-base-300 rounded-2xl p-4 mb-3"> <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
-Continual and Lifelong RL
+Continual RL
 <span class="transition-transform group-open:rotate-90">➤</span> </summary> <div class="mt-3 space-y-3"> <p>
-The real world does not stay still: tools wear, surfaces and objects change, and new tasks
-          appear. I study how agents can <b>adapt to such changes</b> while retaining earlier skills,
-          going beyond <b>catastrophic forgetting</b> to the <b>loss of plasticity</b> (staying able
-          to learn at all) and <b>forward transfer</b> (using past knowledge to learn new skills faster).
+The real world does not stay still: robots wear, environments change, and new tasks
+          appear. I study how agents can <b>keep adapting over long periods</b> without losing what
+          they already know, and without being told when one task ends and the next begins.
 </p> <p>
-I am particularly interested in <b>uncertainty-aware</b> approaches for deciding what an
-          agent should protect, what it should keep plastic, and when the world has changed enough
-          to require adaptation.
+I am interested in the whole stability–plasticity picture: <b>catastrophic forgetting</b>,
+          the <b>loss of plasticity</b> (staying able to learn at all), and <b>forward transfer</b>,
+          where past knowledge speeds up future learning.
 </p> </div> </details> <!-- On-Robot Learning Section --> <details class="group border border-base-300 rounded-2xl p-4 mb-3"> <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
 On-Robot and Autonomous Learning
 <span class="transition-transform group-open:rotate-90">➤</span> </summary> <div class="mt-3"> <p>
 Simulation and pretraining take robots a long way, but the last mile happens on the robot.
           I am interested in learning directly on hardware under limits on <b>data, memory, compute,
-          and human supervision</b>: sample-efficient off-policy RL, <b>streaming RL</b> that learns
-          from each sample as it arrives, and <b>reset-free</b> learning, where a robot can practise
-          without a human resetting the scene.
+          and human supervision</b>. This includes <b>sample-efficient RL</b>, <b>streaming RL</b>,
+          and <b>reset-free</b> learning, where a robot practises without a human resetting the scene.
 </p> </div> </details> <!-- Priors Section --> <details class="group border border-base-300 rounded-2xl p-4 mb-3"> <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
 Learning with Structured and Semantic Priors
-<span class="transition-transform group-open:rotate-90">➤</span> </summary> <div class="mt-3 space-y-3"> <p>
-Robots rarely need to learn from scratch. I work on <b>residual RL</b> on top of
-<b>structured priors</b>, such as analytic controllers and the physical and geometric
-          structure of variable impedance control, and <b>semantic priors</b> from language models.
-</p> <p>
-Looking ahead, I am interested in RL as a way to <b>adapt and improve pretrained policies</b>,
-          including diffusion- and flow-based policies and vision-language-action models, safely and
+<span class="transition-transform group-open:rotate-90">➤</span> </summary> <div class="mt-3"> <p>
+Robots rarely need to learn from scratch. I am interested in how RL can build on existing
+          knowledge: classical controllers, physical structure, language models, and pretrained
+          robot policies. This includes <b>residual RL</b> and <b>RL fine-tuning of pretrained
+          policies</b>, such as vision-language-action models, with the aim of improving them
           without eroding what they already know.
+</p> </div> </details> <!-- Manipulation Section --> <details class="group border border-base-300 rounded-2xl p-4 mb-3"> <summary class="text-xl font-bold cursor-pointer select-none flex justify-between items-center">
+Contact-Rich and Dexterous Manipulation
+<span class="transition-transform group-open:rotate-90">➤</span> </summary> <div class="mt-3"> <p>
+On the robotics side, I focus on tasks where a robot must make and control physical
+          contact, such as wiping, insertion, and in-hand manipulation. I am interested in
+<b>compliant and variable impedance control</b>, <b>force and tactile sensing</b>, and
+<b>dexterous hands</b> as a demanding testbed for the learning problems above.
 </p> </div> </details> <p class="text-base opacity-80 mt-4">
 I also follow work on intrinsic motivation and curiosity, world models, and geometric and
       equivariant structure in RL.
