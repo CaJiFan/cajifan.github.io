@@ -4,7 +4,7 @@ description: "Food image segmentation is a critical task for dietary analysis, e
 pubDate: "2026-12-01"
 heroImage: "/nerfood.webp"
 authors: "Ahmad AlMughrab, Guillermo Rivo, Farid Al-Areqi, Carlos Jiménez-Farfán, Umair Haroon, Hyunjun Jung, Benjamin Busam, Ricardo Marques, Petia Radeva"
-venue: "Expert Systems with Applications 2026
+venue: "Expert Systems with Applications 2026"
 url: "https://doi.org/10.1016/j.eswa.2026.135234"
 arxiv: "https://arxiv.org/abs/2601.07581"
 project: "https://amughrabi.github.io/benchseg/"
