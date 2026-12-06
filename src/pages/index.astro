@@ -9,6 +9,7 @@ const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate
 // Newest first. Items after the first NEWS_VISIBLE go behind a "Show older news" toggle.
 const NEWS_VISIBLE = 5;
 const news = [
+  { date: "Dec 2026", html: `Our paper <a class="link" href="https://doi.org/10.1016/j.eswa.2026.135234" target="_blank">BenchSeg: A Densely Annotated Dataset and Benchmark for Multi-View Food Video Segmentation</a> is published in <em>Expert Systems with Applications</em>!` },
   { date: "Sep 2026", html: `Started my PhD at TU Darmstadt & hessian.AI within the RAI Cluster of Excellence!` },
   { date: "Jul 2026", html: `Finished my Master’s in Artificial Intelligence at UPC / UB / URV and concluded my research stays at IRI in Barcelona.` },
   { date: "Jan 2026", html: `New preprint: <a class="link" href="https://arxiv.org/abs/2601.07581" target="_blank">BenchSeg: A Large-Scale Dataset and Benchmark for Multi-View Food Video Segmentation</a> is on arXiv.` },
