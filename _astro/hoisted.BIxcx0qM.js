@@ -1,0 +1,1 @@
+import"./hoisted.BwbyM-sY.js";const n=document.getElementById("pub-search"),c=document.querySelectorAll("#pub-list .pub-item"),l=document.getElementById("no-results");n.addEventListener("input",()=>{const o=n.value.trim().toLowerCase();let t=0;c.forEach(e=>{const s=(e.dataset.search??"").includes(o);e.classList.toggle("hidden",!s),s&&t++}),l.classList.toggle("hidden",t>0)});
