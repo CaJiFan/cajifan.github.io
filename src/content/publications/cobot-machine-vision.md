@@ -6,6 +6,7 @@ heroImage: "/cobot-paper.png"
 authors: "Daniela Espin-Ramos, Rolando Mendieta, Sara Guerrero, Melany León, Carlos Jiménez Farfán, Edwin Valarezo-Añazco"
 venue: "Emerging Science Journal 2026"
 url: "https://ijournalse.org/index.php/ESJ/article/view/4065"
+pdf: "/papers/espin-ramos2026integrated.pdf"
 tags: ["Collaborative Robots", "Human-Robot Interaction", "Machine Vision", "Natural Language Processing", "Robot Manipulation"]
 ---
 

@@ -11,6 +11,7 @@ const publicationsSchema = z.object({
     authors: z.string().optional(),     // "J. Doe, A. Smith"
     venue: z.string().optional(),       // "CoRL 2026", "arXiv preprint 2026"
     url: z.string().optional(),         // main paper link
+    pdf: z.string().optional(),         // self-hosted PDF in /public (helps Google Scholar find it)
     arxiv: z.string().optional(),
     code: z.string().optional(),
     video: z.string().optional(),
