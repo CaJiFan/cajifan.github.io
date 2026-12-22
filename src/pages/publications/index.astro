@@ -5,6 +5,8 @@ import { getCollection } from "astro:content";
 import { LINKS } from "../../config";
 
 const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const preprints = pubs.filter((p) => p.data.preprint);
+const published = pubs.filter((p) => !p.data.preprint);
 ---
 
 <BaseLayout title="Publications" activeNav="publications">
@@ -20,25 +22,47 @@ const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate
     class="mt-6 w-full max-w-md rounded-lg border border-navy-100 bg-white px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-navy-400 focus:ring-2 focus:ring-navy-100 dark:border-navy-800 dark:bg-navy-900 dark:focus:ring-navy-800"
   />
 
-  <ul id="pub-list" class="mt-10 space-y-8">
-    {pubs.map((pub) => <PubItem pub={pub} />)}
-  </ul>
+  <div id="pub-list" class="mt-10 space-y-12">
+    {
+      preprints.length > 0 && (
+        <section class="pub-section">
+          <h2 class="section-title">Preprints</h2>
+          <ul class="space-y-8">
+            {preprints.map((pub) => <PubItem pub={pub} />)}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="pub-section">
+      <h2 class="section-title">Published</h2>
+      <ul class="space-y-8">
+        {published.map((pub) => <PubItem pub={pub} />)}
+      </ul>
+    </section>
+  </div>
   <p id="no-results" class="hidden py-10 text-center text-slate-500">No publications match that filter.</p>
 </BaseLayout>
 
 <script>
   const input = document.getElementById("pub-search") as HTMLInputElement;
-  const items = document.querySelectorAll<HTMLElement>("#pub-list .pub-item");
+  const sections = document.querySelectorAll<HTMLElement>("#pub-list .pub-section");
   const empty = document.getElementById("no-results")!;
 
   input.addEventListener("input", () => {
     const term = input.value.trim().toLowerCase();
-    let shown = 0;
-    items.forEach((item) => {
-      const match = (item.dataset.search ?? "").includes(term);
-      item.classList.toggle("hidden", !match);
-      if (match) shown++;
+    let totalShown = 0;
+    sections.forEach((section) => {
+      const items = section.querySelectorAll<HTMLElement>(".pub-item");
+      let sectionShown = 0;
+      items.forEach((item) => {
+        const match = (item.dataset.search ?? "").includes(term);
+        item.classList.toggle("hidden", !match);
+        if (match) sectionShown++;
+      });
+      section.classList.toggle("hidden", sectionShown === 0);
+      totalShown += sectionShown;
     });
-    empty.classList.toggle("hidden", shown > 0);
+    empty.classList.toggle("hidden", totalShown > 0);
   });
 </script>

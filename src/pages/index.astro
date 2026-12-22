@@ -5,10 +5,13 @@ import PubItem from "../components/PubItem.astro";
 import { getCollection } from "astro:content";
 
 const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const preprints = pubs.filter((p) => p.data.preprint);
+const published = pubs.filter((p) => !p.data.preprint);
 
 // Newest first. Items after the first NEWS_VISIBLE go behind a "Show older news" toggle.
 const NEWS_VISIBLE = 5;
 const news = [
+  { date: "Dec 2026", html: `New preprint: <a class="link" href="https://arxiv.org/abs/2612.35292" target="_blank">FlowCloth: Real-Time Cloth State Estimation for Robotic Manipulation via Conditional Flow Matching</a> is on arXiv (<a class="link" href="https://flow-cloth.github.io/" target="_blank">project page</a>)! This work grew out of my <a class="link" href="https://sede.csic.gob.es/tramites/programa-jae/convocatoria-jae-intro-icu-2025" target="_blank">JAE Intro ICU</a> scholarship at <a class="link" href="https://www.iri.upc.edu/" target="_blank">IRI</a>, started during my master’s in 2025.` },
   { date: "Dec 2026", html: `Our paper <a class="link" href="https://ijournalse.org/index.php/ESJ/article/view/4065" target="_blank">Integrated AI-Powered Machine Vision for Collaborative Robots on an Embedded Platform</a> is published in <em>Emerging Science Journal</em>! It grew out of a bachelor’s thesis I co-supervised at ESPOL, one of my first works as a co-supervisor.` },
   { date: "Dec 2026", html: `Our paper <a class="link" href="https://doi.org/10.1016/j.eswa.2026.135234" target="_blank">BenchSeg: A Densely Annotated Dataset and Benchmark for Multi-View Food Video Segmentation</a> is published in <em>Expert Systems with Applications</em>!` },
   { date: "Sep 2026", html: `Started my PhD at TU Darmstadt & hessian.AI within the RAI Cluster of Excellence!` },
@@ -102,9 +105,26 @@ const news = [
   <!-- Publications -->
   <section class="mt-14">
     <h2 class="section-title">Publications</h2>
-    <ul class="space-y-8">
-      {pubs.map((pub) => <PubItem pub={pub} />)}
-    </ul>
+    {
+      preprints.length > 0 && (
+        <div class="mb-10">
+          <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-600 dark:text-navy-300">Preprints</h3>
+          <ul class="space-y-8">
+            {preprints.map((pub) => <PubItem pub={pub} />)}
+          </ul>
+        </div>
+      )
+    }
+    <div>
+      {
+        preprints.length > 0 && (
+          <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-600 dark:text-navy-300">Published</h3>
+        )
+      }
+      <ul class="space-y-8">
+        {published.map((pub) => <PubItem pub={pub} />)}
+      </ul>
+    </div>
     <p class="mt-8 text-sm">
       See also <a href="https://scholar.google.com/citations?user=3fiO9yAAAAAJ&hl=en" target="_blank" class="link">Google Scholar</a>.
     </p>
