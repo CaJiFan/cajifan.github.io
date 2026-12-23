@@ -7,6 +7,15 @@ import { getCollection } from "astro:content";
 const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const preprints = pubs.filter((p) => p.data.preprint);
 const published = pubs.filter((p) => !p.data.preprint);
+const publishedByYear = Array.from(
+  published.reduce((map, pub) => {
+    const year = pub.data.pubDate.getUTCFullYear();
+    const list = map.get(year) ?? [];
+    list.push(pub);
+    map.set(year, list);
+    return map;
+  }, new Map<number, typeof published>())
+);
 
 // Newest first. Items after the first NEWS_VISIBLE go behind a "Show older news" toggle.
 const NEWS_VISIBLE = 5;
@@ -105,25 +114,27 @@ const news = [
   <!-- Publications -->
   <section class="mt-14">
     <h2 class="section-title">Publications</h2>
-    {
-      preprints.length > 0 && (
-        <div class="mb-10">
-          <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-600 dark:text-navy-300">Preprints</h3>
-          <ul class="space-y-8">
-            {preprints.map((pub) => <PubItem pub={pub} />)}
-          </ul>
-        </div>
-      )
-    }
-    <div>
+    <div class="space-y-10">
       {
         preprints.length > 0 && (
-          <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-600 dark:text-navy-300">Published</h3>
+          <div>
+            <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-600 dark:text-navy-300">Preprints</h3>
+            <ul class="space-y-8">
+              {preprints.map((pub) => <PubItem pub={pub} />)}
+            </ul>
+          </div>
         )
       }
-      <ul class="space-y-8">
-        {published.map((pub) => <PubItem pub={pub} />)}
-      </ul>
+      {
+        publishedByYear.map(([year, items]) => (
+          <div>
+            <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider tabular-nums text-navy-600 dark:text-navy-300">{year}</h3>
+            <ul class="space-y-8">
+              {items.map((pub) => <PubItem pub={pub} />)}
+            </ul>
+          </div>
+        ))
+      }
     </div>
     <p class="mt-8 text-sm">
       See also <a href="https://scholar.google.com/citations?user=3fiO9yAAAAAJ&hl=en" target="_blank" class="link">Google Scholar</a>.

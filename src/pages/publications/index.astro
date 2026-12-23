@@ -7,6 +7,15 @@ import { LINKS } from "../../config";
 const pubs = (await getCollection("publications")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const preprints = pubs.filter((p) => p.data.preprint);
 const published = pubs.filter((p) => !p.data.preprint);
+const publishedByYear = Array.from(
+  published.reduce((map, pub) => {
+    const year = pub.data.pubDate.getUTCFullYear();
+    const list = map.get(year) ?? [];
+    list.push(pub);
+    map.set(year, list);
+    return map;
+  }, new Map<number, typeof published>())
+);
 ---
 
 <BaseLayout title="Publications" activeNav="publications">
@@ -34,12 +43,16 @@ const published = pubs.filter((p) => !p.data.preprint);
       )
     }
 
-    <section class="pub-section">
-      <h2 class="section-title">Published</h2>
-      <ul class="space-y-8">
-        {published.map((pub) => <PubItem pub={pub} />)}
-      </ul>
-    </section>
+    {
+      publishedByYear.map(([year, items]) => (
+        <section class="pub-section">
+          <h2 class="section-title tabular-nums">{year}</h2>
+          <ul class="space-y-8">
+            {items.map((pub) => <PubItem pub={pub} />)}
+          </ul>
+        </section>
+      ))
+    }
   </div>
   <p id="no-results" class="hidden py-10 text-center text-slate-500">No publications match that filter.</p>
 </BaseLayout>
